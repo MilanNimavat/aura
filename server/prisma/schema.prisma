@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String
+}
+
+model GlobalRate {
+  id        Int      @id @default(autoincrement())
+  product   String
+  grade     String
+  price     Float
+  change    Float
+  history   String   // Storing JSON string of number array for simplicity in SQLite
+  updatedAt DateTime @updatedAt
+}
